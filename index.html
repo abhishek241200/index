@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>❤️ Happy Valentine’s Day & Happy Birthday Ruu ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 22px;
+      padding: 35px 25px;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: fadeIn 2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .heart {
+      font-size: 2.8rem;
+      animation: beat 1.2s infinite;
+      margin-bottom: 12px;
+    }
+
+/* Slideshow */
+.slideshow {
+  width: 100%;
+  max-height: 320px;
+  border-radius: 16px;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.slideshow img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* NO CROPPING */
+  display: none;
+  border-radius: 14px;
+}
+
+.slideshow img.active {
+  display: block;
+}
+
+    button {
+      background: #fff;
+      color: #ff4f81;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .signature {
+      margin-top: 18px;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts */
+    .floating-heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translateY(-110vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+
+    <h1>❤️ Happy Valentine’s Day ❤️ </h1>
+    <h2>and Happy Birthday, <strong>Ruu</strong> 🎂❤️ </h2>
+
+    <p>
+      Ruu, you make my world brighter just by being in it and I'm so damn lucky to have you.
+      Every smile of yours fills my heart with warmth and Every smile of yours lits up everything for me.
+    </p>
+
+    <!-- PHOTO SLIDESHOW -->
+    <div class="slideshow">
+      <!-- Replace with your actual images -->
+      <img src="image1.jpg" class="active" alt="Ruu Photo 1">
+      <img src="image2.jpg" alt="Ruu Photo 2">
+      <img src="image3.jpg" alt="Ruu Photo 3">
+      <img src="image4.jpg" alt="Ruu Photo 4">
+      <img src="image5.jpg" alt="Ruu Photo 5">
+    </div>
+
+    <p id="message">
+      I wish you a very Happy birthday and Happy Valentines day ❤️, I just want you to know how deeply loved,
+      cherished, and appreciated you are — today, always and forever ❤️
+    </p>
+
+    <button onclick="showSurprise()">Tap this, Ruuu 💌</button>
+
+    <p id="surprise" class="hidden">
+      I choose you — today, tomorrow, and forever.  
+      Thank you for being my girlfriend, my best friend,
+      and my favourite person in the world. I love you soooooo damn much can't imagine my life without you. 🥺❤️❤️❤️
+    </p>
+
+    <div class="signature">
+      Forever yours,<br>
+      <strong>Abhi 🐒🐒🐒🐒</strong>
+    </div>
+  </div>
+
+  <script>
+    function showSurprise() {
+      document.getElementById("surprise").classList.remove("hidden");
+    }
+
+    // Slideshow logic
+const slides = document.querySelectorAll(".slideshow img");
+let currentSlide = 0;
+
+setInterval(() => {
+  slides[currentSlide].classList.remove("active");
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add("active");
+}, 3000);
+
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8000);
+    }, 500);
+  </script>
+
+</body>
+</html>
